@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120401-28C2-CaminaAlmostSimpleFullIndexConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite group $G$, write $x^G$ for the conjugacy class of $x$ and $C_G(x)$ for its centralizer. Put $\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|: x\\in G\\}$. The group has full index if $\\operatorname{lc}(G)=|G|$. In a group with trivial centre, a prime $p$ is quasi-central if $p\\mid |C_G(x)|$ for every $x\\in G$.\n\nProve or disprove the following conjecture. Every finite almost simple group $G$ has full index, or $G$ is not simple and $2$ is its unique quasi-central prime.",
+          "title": "Camina et al.’s Conjecture 1 on full index in finite almost simple groups",
+          "value": "The conjecture asks whether an odd prime can divide the order of every element centralizer in a finite almost simple group, and states the precise alternative to full index."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群，记 $x^G$ 为元素 $x$ 的共轭类，$C_G(x)$ 为 $x$ 在 $G$ 中的中心化子。令 $\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|: x\\in G\\}$。若 $\\operatorname{lc}(G)=|G|$，则称 $G$ 具有满指标。对中心平凡的群，若素数 $p$ 对每个 $x\\in G$ 都满足 $p\\mid |C_G(x)|$，则称 $p$ 为拟中心素数。\n\n证明或否证以下猜想。对每个有限几乎单群 $G$，或者 $G$ 具有满指标，或者 $G$ 非单且 $2$ 是其唯一的拟中心素数。",
+          "title": "Camina 等人关于有限几乎单群满指标的猜想 1",
+          "value": "该猜想考察有限几乎单群的所有元素中心化子的阶是否可能有共同的奇素因子，并明确了满指标以外的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alan R. Camina",
+          "Rachel D. Camina",
+          "Mark L. Lewis",
+          "Iris Gilabert",
+          "Jack Saunders"
+        ],
+        "locator": "arXiv:2612.02896v1, §4, printed and PDF p. 12, Conjecture 1. The definitions of full index and quasi-central prime are in §1, printed and PDF p. 1.",
+        "path": "README.md",
+        "prior_credit": "The five authors posed Conjecture 1 in arXiv:2612.02896v1. TrureTuring contributors supplied a formal refutation using an almost simple group with socle PSL₃(64) and unique quasi-central prime 3.",
+        "revision": "fbb19f2a7c31003202d3b0be6463ef48f462be9a",
+        "sha256": "f03043cfb6cac924e26c2842fb9f7db37006ce6ae5e217c20833250b1506ae82"
+      },
+      "state": "preparing",
+      "target_digest": "97542ce48f7434f5aca15ace868aa5057dced33a1b2fbebb4f7601f8a97d5385"
+    }
+  }
 }
