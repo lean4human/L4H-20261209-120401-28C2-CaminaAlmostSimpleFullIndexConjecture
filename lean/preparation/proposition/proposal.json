@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A finite group $G$ is almost simple if there is a nonabelian simple group $S$ and an injective homomorphism $G\\to\\operatorname{Aut}(S)$ whose image contains $\\operatorname{Inn}(S)$. Every such $G$ has trivial centre.",
+      "id": "almost-simple-domain",
+      "lean_fragment": "def caminaAlmostSimple (G : Type) [Group G] : Prop :=\n  ∃ (S : Type) (_ : Group S), IsSimpleGroup S ∧ ¬ IsMulCommutative S ∧\n    ∃ f : G →* MulAut S, Function.Injective f ∧ MulAut.conj.range ≤ f.range",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite group $G$, write $x^G$ for the conjugacy class of $x$ and $C_G(x)$ for its centralizer. Put $\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|: x\\in G\\}$. The group has full index if $\\operatorname{lc}(G)=|G|$.",
+      "id": "full-index",
+      "lean_fragment": "noncomputable def caminaClassSizeLcm (G : Type*) [Group G] [Finite G] : ℕ :=\n  letI := Fintype.ofFinite G\n  Finset.univ.lcm fun x : G => (conjugatesOf x).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a group with trivial centre, a prime $p$ is quasi-central if $p\\mid |C_G(x)|$ for every $x\\in G$.",
+      "id": "quasi-centrality",
+      "lean_fragment": "Nat.Prime p ∧ ∀ x : G, p ∣ Nat.card (Subgroup.centralizer ({x} : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the following conjecture. Every finite almost simple group $G$ has full index, or $G$ is not simple and $2$ is its unique quasi-central prime.",
+      "id": "universal-dichotomy",
+      "lean_fragment": "  ∀ (G : Type) [Group G] [Finite G], caminaAlmostSimple G →\n    caminaClassSizeLcm G = Nat.card G ∨\n      (¬ IsSimpleGroup G ∧ caminaQuasiCentralPrime G 2 ∧\n        ∀ p, caminaQuasiCentralPrime G p → p = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "or $G$ is not simple and $2$ is its unique quasi-central prime.",
+      "id": "unique-prime-two",
+      "lean_fragment": "(¬ IsSimpleGroup G ∧ caminaQuasiCentralPrime G 2 ∧\n        ∀ p, caminaQuasiCentralPrime G p → p = 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6bafadb79bfa6fa1876a45ff552b06ba6fc52970",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses full index by equality of the least common multiple of the conjugacy class sizes with the group order. Its other alternative requires nonsimplicity and requires two to be a quasi-central prime and the only such prime.",
+      "credit": "Alan R. Camina, Rachel D. Camina, Mark L. Lewis, Iris Gilabert and Jack Saunders posed Conjecture One in the first preprint version in December 2026. Trureturing contributors supplied the subsequent formal refutation using a group whose socle is the projective special linear group of degree three over the field of sixty-four elements.",
+      "motivation": "The authors ask whether every finite almost simple group that lacks full index must be nonsimple and have two as its only quasi-central prime. The question follows their discussion of almost simple groups with a projective special linear socle of degree two.",
+      "statement": "For a finite group $G$, write $x^G$ for the conjugacy class of $x$ and $C_G(x)$ for its centralizer. Put $\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|: x\\in G\\}$. The group has full index if $\\operatorname{lc}(G)=|G|$. In a group with trivial centre, a prime $p$ is quasi-central if $p\\mid |C_G(x)|$ for every $x\\in G$.\n\nProve or disprove the following conjecture. Every finite almost simple group $G$ has full index, or $G$ is not simple and $2$ is its unique quasi-central prime.",
+      "title": "Camina et al.’s Conjecture 1 on full index in finite almost simple groups"
+    },
+    "zh": {
+      "contribution": "Lean 陈述以共轭类大小的最小公倍数等于群阶表达满指标。另一分支要求该群为非单群，并明确要求二是拟中心素数且所有拟中心素数都等于二。",
+      "credit": "Alan R. Camina、Rachel D. Camina、Mark L. Lewis、Iris Gilabert 和 Jack Saunders 于二〇二六年十二月在预印本第一版提出猜想一。Trureturing 贡献者随后给出形式化否证，反例的基座是六十四元域上的三维射影特殊线性群。",
+      "motivation": "作者在讨论基座为二维射影特殊线性群的几乎单群后，问每个不具有满指标的有限几乎单群是否都非单，且唯一的拟中心素数是否都为二。",
+      "statement": "设 $G$ 为有限群，记 $x^G$ 为元素 $x$ 的共轭类，$C_G(x)$ 为 $x$ 在 $G$ 中的中心化子。令 $\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|: x\\in G\\}$。若 $\\operatorname{lc}(G)=|G|$，则称 $G$ 具有满指标。对中心平凡的群，若素数 $p$ 对每个 $x\\in G$ 都满足 $p\\mid |C_G(x)|$，则称 $p$ 为拟中心素数。\n\n证明或否证以下猜想。对每个有限几乎单群 $G$，或者 $G$ 具有满指标，或者 $G$ 非单且 $2$ 是其唯一的拟中心素数。",
+      "title": "Camina 等人关于有限几乎单群满指标的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120401-28C2-CaminaAlmostSimpleFullIndexConjecture",
+  "review_scope": {
+    "boundary_cases": "The identity contributes class size one and has the whole group as its centralizer. A simple input can satisfy only the full-index branch. Having no quasi-central prime fails the existence requirement in the other branch.",
+    "correspondence": {
+      "conclusion": "Each such group has full index or is nonsimple with two as its unique quasi-central prime.",
+      "correspondence": "Lean takes the least common multiple over all element representatives, where repetitions preserve the value. The second branch tests two directly and universally excludes all other quasi-central primes.",
+      "definitions": "Section One on page one uses the least common multiple of the conjugacy class sizes and defines quasi-centrality for centre-free groups using every element centralizer. The manuscript spells out the usual definition of almost simplicity.",
+      "hypotheses": "The input is finite and admits an injective homomorphism into the automorphism group of a nonabelian simple group whose image contains the inner automorphism group. Almost simplicity implies that the input has trivial centre.",
+      "reviewer": "site-review-05E8w3Pz4GCeQi3Yn75AgBetb1fG9thM8naChhnG6Js",
+      "scope": "The target records the positive universal conjecture, with no restriction on the socle beyond the definition of almost simplicity. A counterexample gives a proof of the negation of that target.",
+      "source_statement": "Conjecture One in Section Four on page twelve of the first arXiv version of Groups of full index revisited is the universal dichotomy for finite almost simple groups."
+    },
+    "dependencies": "The target uses Mathlib for simple groups, automorphism groups and their conjugation maps, finite group cardinalities, conjugacy classes, least common multiples, primality and centralizers.",
+    "domains": "The input is a finite group. The nonabelian simple group in the witness is finite because its inner automorphism group embeds in the finite image of the input. All cardinalities and prime variables are natural numbers.",
+    "nonvacuity": "The alternating group on five letters is a finite almost simple input via faithful conjugation on itself, and its class sizes have least common multiple equal to its order.",
+    "preparer": "site-publication-6bafadb79bfa6fa1876a45ff552b06ba6fc52970",
+    "reviewer": "site-review-05E8w3Pz4GCeQi3Yn75AgBetb1fG9thM8naChhnG6Js",
+    "source_sha256": "63c304fda5d71d76b90cdf339387bb4af1b510bfe8a927da7751c31095c26f60",
+    "target_digest": "97542ce48f7434f5aca15ace868aa5057dced33a1b2fbebb4f7601f8a97d5385"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alan R. Camina",
+      "Rachel D. Camina",
+      "Mark L. Lewis",
+      "Iris Gilabert",
+      "Jack Saunders"
+    ],
+    "locator": "Conjecture One in Section Four on page twelve of the first arXiv version of Groups of full index revisited, arXiv:2612.02896v1. The definitions are in Section One on page one. These are both the printed and PDF page numbers.",
+    "path": "README.md",
+    "prior_credit": "Alan R. Camina, Rachel D. Camina, Mark L. Lewis, Iris Gilabert and Jack Saunders posed Conjecture One. Trureturing contributors formally refuted the full conjecture using a nonsimple finite almost simple group with the three-dimensional projective special linear group over the field of sixty-four elements as its socle. The least common multiple of its conjugacy class sizes is one third of its order, and three is its only quasi-central prime.",
+    "revision": "6bafadb79bfa6fa1876a45ff552b06ba6fc52970",
+    "sha256": "63c304fda5d71d76b90cdf339387bb4af1b510bfe8a927da7751c31095c26f60"
+  },
+  "source_digest": "63c304fda5d71d76b90cdf339387bb4af1b510bfe8a927da7751c31095c26f60",
+  "sources": {
+    "README.md": {
+      "sha256": "63c304fda5d71d76b90cdf339387bb4af1b510bfe8a927da7751c31095c26f60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GCDMonoid.Finset\nimport Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.GroupTheory.GroupAction.ConjAct\nimport Mathlib.GroupTheory.OrderOfElement\nimport Mathlib.GroupTheory.SemidirectProduct\nimport Mathlib.GroupTheory.Subgroup.Simple\n\n/-- A group is almost simple if its faithful image in the automorphism group of\na nonabelian simple group contains all inner automorphisms. -/\ndef caminaAlmostSimple (G : Type) [Group G] : Prop :=\n  ∃ (S : Type) (_ : Group S), IsSimpleGroup S ∧ ¬ IsMulCommutative S ∧\n    ∃ f : G →* MulAut S, Function.Injective f ∧ MulAut.conj.range ≤ f.range\n\n/-- The least common multiple of the sizes of all conjugacy classes. -/\nnoncomputable def caminaClassSizeLcm (G : Type*) [Group G] [Finite G] : ℕ :=\n  letI := Fintype.ofFinite G\n  Finset.univ.lcm fun x : G => (conjugatesOf x).ncard\n\n/-- For a centre-free group, a quasi-central prime divides every element\ncentralizer order. -/\ndef caminaQuasiCentralPrime (G : Type*) [Group G] (p : ℕ) : Prop :=\n  Nat.Prime p ∧ ∀ x : G, p ∣ Nat.card (Subgroup.centralizer ({x} : Set G))\n\n/-- Conjecture 1 of Groups of full index revisited, arXiv:2612.02896v1, §4, p. 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Finite G], caminaAlmostSimple G →\n    caminaClassSizeLcm G = Nat.card G ∨\n      (¬ IsSimpleGroup G ∧ caminaQuasiCentralPrime G 2 ∧\n        ∀ p, caminaQuasiCentralPrime G p → p = 2)\n",
+    "state": "preparing",
+    "target_digest": "97542ce48f7434f5aca15ace868aa5057dced33a1b2fbebb4f7601f8a97d5385"
+  },
+  "target_id": "proposition"
+}
