@@ -24,6 +24,30 @@
           "value": "满指标要求有限群的共轭类大小的最小公倍数等于群阶。该猜想问每个不具有满指标的有限几乎单群是否必为非单群，且唯一的拟中心素数为二。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity contributes class size one and has the whole group as its centralizer. A simple input can satisfy only the full-index branch. Having no quasi-central prime fails the existence requirement in the other branch.",
+        "correspondence": {
+          "conclusion": "Each such group has full index or is nonsimple with two as its unique quasi-central prime.",
+          "correspondence": "Lean takes the least common multiple over all element representatives, where repetitions preserve the value. The second branch tests two directly and universally excludes all other quasi-central primes.",
+          "definitions": "Section One on page one uses the least common multiple of the conjugacy class sizes and defines quasi-centrality for centre-free groups using every element centralizer. The manuscript spells out the usual definition of almost simplicity.",
+          "hypotheses": "The input is finite and admits an injective homomorphism into the automorphism group of a nonabelian simple group whose image contains the inner automorphism group. Almost simplicity implies that the input has trivial centre.",
+          "reviewer": "site-review-05E8w3Pz4GCeQi3Yn75AgBetb1fG9thM8naChhnG6Js",
+          "scope": "The target records the positive universal conjecture, with no restriction on the socle beyond the definition of almost simplicity. A counterexample gives a proof of the negation of that target.",
+          "source_statement": "Conjecture One in Section Four on page twelve of the first arXiv version of Groups of full index revisited is the universal dichotomy for finite almost simple groups."
+        },
+        "dependencies": "The target uses Mathlib for simple groups, automorphism groups and their conjugation maps, finite group cardinalities, conjugacy classes, least common multiples, primality and centralizers.",
+        "domains": "The input is a finite group. The nonabelian simple group in the witness is finite because its inner automorphism group embeds in the finite image of the input. All cardinalities and prime variables are natural numbers.",
+        "evidence": {
+          "audit_sha256": "15a48678af1ea2cc13f6efa6e55caee66f2dae69e9698820e5f9d9a715323d32",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4cc46262ecde4533c0a812caacd1ba2904ba7baf29daa9ba8730907e4f99e3ab"
+        },
+        "nonvacuity": "The alternating group on five letters is a finite almost simple input via faithful conjugation on itself, and its class sizes have least common multiple equal to its order.",
+        "preparer": "site-publication-6bafadb79bfa6fa1876a45ff552b06ba6fc52970",
+        "reviewer": "site-review-05E8w3Pz4GCeQi3Yn75AgBetb1fG9thM8naChhnG6Js",
+        "source_sha256": "63c304fda5d71d76b90cdf339387bb4af1b510bfe8a927da7751c31095c26f60",
+        "target_digest": "97542ce48f7434f5aca15ace868aa5057dced33a1b2fbebb4f7601f8a97d5385"
+      },
       "source": {
         "authors": [
           "Alan R. Camina",
@@ -38,7 +62,7 @@
         "revision": "6bafadb79bfa6fa1876a45ff552b06ba6fc52970",
         "sha256": "63c304fda5d71d76b90cdf339387bb4af1b510bfe8a927da7751c31095c26f60"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "97542ce48f7434f5aca15ace868aa5057dced33a1b2fbebb4f7601f8a97d5385"
     }
   }

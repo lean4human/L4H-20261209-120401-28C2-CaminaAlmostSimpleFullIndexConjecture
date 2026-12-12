@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Conjugation embeds the nonabelian simple witness into the finite image of the input group, so its finiteness follows from the stated premises.",
+      "clause": "almost-simple-domain",
+      "conclusion": "An automorphism commuting with every inner automorphism of a centre-free group fixes every element. The image of a central element therefore acts trivially, and injectivity gives a trivial centre for the input.",
+      "definitions": "The witness group is simple and nonabelian. Its inner automorphism group is the range of the homomorphism given by conjugation.",
+      "dependencies": "Mathlib provides the predicate for simple groups, the multiplicative automorphism group, and the ranges of group homomorphisms.",
+      "hypotheses": "The homomorphism from the input group is injective and its range contains every inner automorphism of the witness group.",
+      "nonvacuity": "The alternating group on five letters is nonabelian simple and qualifies via its faithful conjugation action on itself.",
+      "quantifiers": "For every finite input group the almost simple premise asks for a simple group and a homomorphism as existential witnesses.",
+      "scope_and_credit": "The usual almost-simple condition specifies the group domain in the five authors’ Conjecture One on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity contributes class size one. Each class size is positive and divides the group order by the centralizer index formula.",
+      "clause": "full-index",
+      "conclusion": "The first branch compares this least common multiple to the cardinality of the whole input group.",
+      "definitions": "The cardinality of the conjugates of an element is the class size. Repeating class sizes through different representatives leaves the least common multiple unchanged.",
+      "dependencies": "The finite enumeration comes from the finite group instance. Mathlib supplies conjugates, finite-set least common multiples and natural cardinalities.",
+      "hypotheses": "Finiteness gives a complete enumeration of the group and ensures that every class of conjugates has finite cardinality.",
+      "nonvacuity": "For the alternating group on five letters the distinct class sizes are one, twelve, fifteen and twenty, with least common multiple sixty.",
+      "quantifiers": "The least common multiple takes the class size of every element in the finite input group.",
+      "scope_and_credit": "Definition item one on page one of the paper is the full-index predicate used in the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity centralizer is the whole group, so every quasi-central prime divides the order of the input group.",
+      "clause": "quasi-centrality",
+      "conclusion": "A quasi-central prime must be prime and divide each element centralizer order.",
+      "definitions": "The subgroup centralizing the singleton consisting of the given element is precisely its centralizer in the input group.",
+      "dependencies": "Mathlib supplies natural number primality and divisibility together with subgroup centralizers and finite cardinality.",
+      "hypotheses": "Finiteness makes every centralizer order finite. Almost simplicity gives the trivial centre required by the paper’s definition.",
+      "nonvacuity": "Every element centralizer contains the identity and has positive order. The fixed counterexample is an instance with a qualifying prime, namely three.",
+      "quantifiers": "For a given natural number, divisibility is required at every element of the input group.",
+      "scope_and_credit": "Definition item two on page one of the paper supplies this predicate in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonsimplicity conjunct excludes the second branch for a simple input, which must satisfy full index for the disjunction to hold.",
+      "clause": "universal-dichotomy",
+      "conclusion": "The asserted disjunction is full index or the conjunction of nonsimplicity and two being the unique quasi-central prime.",
+      "definitions": "The target uses the class-size least common multiple for the first branch and the element centralizer condition for the prime predicate.",
+      "dependencies": "The proposition combines the local almost-simple, class-size least common multiple and quasi-centrality definitions with Mathlib simple groups.",
+      "hypotheses": "The finite almost simple input is shared by both alternatives. Its nonabelian simple socle can be of any type in the conjecture.",
+      "nonvacuity": "The alternating group on five letters satisfies the finite almost simple premise. The later fixed counterexample satisfies the premise and fails both branches.",
+      "quantifiers": "The statement quantifies over finite groups subject to almost simplicity. The natural number quantifier belongs to the second branch.",
+      "scope_and_credit": "Page twelve gives the whole conjecture in the affirmative direction. The authors’ rank-one discussion has a more restricted socle domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set of qualifying primes fails existence. A qualifying odd prime fails uniqueness even when two also qualifies.",
+      "clause": "unique-prime-two",
+      "conclusion": "Two must itself be a quasi-central prime and every quasi-central prime must equal two, with nonsimplicity as an additional conjunct.",
+      "definitions": "Uniqueness tests equality with two among exactly the primes that divide every element centralizer order.",
+      "dependencies": "The prime test unfolds the local quasi-centrality definition, and the uniqueness clause uses equality on natural numbers.",
+      "hypotheses": "The second alternative applies both prime conditions and the nonsimplicity condition to the same finite almost simple group.",
+      "nonvacuity": "The source describes an almost simple group with socle the alternating group on six letters where two is quasi-central. The later counterexample supplies a different qualifying prime.",
+      "quantifiers": "There is an explicit test at two and a universal implication for each natural number satisfying the quasi-central prime predicate.",
+      "scope_and_credit": "The prime requirements and nonsimplicity are explicitly part of the second alternative on page twelve.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4cc46262ecde4533c0a812caacd1ba2904ba7baf29daa9ba8730907e4f99e3ab",
+  "repository": "lean4human/L4H-20261209-120401-28C2-CaminaAlmostSimpleFullIndexConjecture",
+  "reviewer_operation": "site-review-05E8w3Pz4GCeQi3Yn75AgBetb1fG9thM8naChhnG6Js",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture One on page twelve supplies the finite almost simple domain, full index, nonsimplicity, and the existence and uniqueness of the prime two in the second alternative. The page-one definitions of full index and quasi-centrality are preserved, with trivial centre following from almost simplicity. The earlier questions reproduced on page two have their own original question numbers and group domains.",
+  "source_digest": "63c304fda5d71d76b90cdf339387bb4af1b510bfe8a927da7751c31095c26f60",
+  "target_id": "proposition"
+}
